@@ -1,6 +1,7 @@
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Queue;
+import java.util.Stack;
 
 public class Toolbox {
 
@@ -241,7 +242,10 @@ public class Toolbox {
     if (queue == null || k < 0) {
       throw new IllegalArgumentException("Queue cannot be null and k cannot be negative.");
     }
-    
+    for(int i = 0; i < k; i++){
+      int current = queue.poll();
+      queue.add(current);
+    }
   }
 
   /**
@@ -263,7 +267,20 @@ public class Toolbox {
     if (input == null) {
       throw new IllegalArgumentException("Input string cannot be null.");
     }
-    return false;
+    Stack<Character> openings = new Stack<>();
+    
+    for(char c : input.toCharArray()){
+      if(c == ')'){
+        if(openings.isEmpty()){
+          return false;
+        }else{
+          openings.pop();
+        }
+      }else{
+        openings.push(')');
+      }
+    }
+    return openings.isEmpty();
   }
 
   /**
