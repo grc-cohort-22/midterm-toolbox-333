@@ -11,10 +11,14 @@ public class Toolbox {
    * @throws IllegalArgumentException if the head is null
    */
   public static int length(SingleNode head) {
-    if (head == null) {
-      throw new IllegalArgumentException("Head cannot be null.");
+    SingleNode current = head;
+    int count = 0;
+    while (current != null){
+      count++;
+      current = current.next;
     }
-    return -1; 
+
+    return count;
   }
 
   /**
