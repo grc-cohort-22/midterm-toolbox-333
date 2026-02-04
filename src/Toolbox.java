@@ -308,6 +308,20 @@ public class Toolbox {
     if (scores == null || scores.isEmpty()) {
       throw new IllegalArgumentException("Scares cannot be null or empty");
     }
-    return null;
+    int highestScore = Integer.MIN_VALUE;
+    String highestName = "";
+
+    for(String name : scores.keySet()){
+      if(scores.get(name) > highestScore){
+        highestScore = scores.get(name);
+        highestName = name;
+      }
+
+      if(scores.get(name) == highestScore && name.compareTo(highestName) < 0){
+        highestScore = scores.get(name);
+        highestName = name;
+      }
+    }
+    return highestName;
   }
 }
