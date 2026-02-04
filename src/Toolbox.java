@@ -166,7 +166,7 @@ public class Toolbox {
    *
    * @param head the head of the list
    * @throws IllegalArgumentException if the head is null
-   */
+    */
   public static void removeGiants(SingleNode head) {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
