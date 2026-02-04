@@ -13,6 +13,9 @@ public class Toolbox {
    * @throws IllegalArgumentException if the head is null
    */
   public static int length(SingleNode head) {
+    if(head == null){
+      throw new IllegalArgumentException("Head cannot be null.");
+    }
     SingleNode current = head;
     int count = 0;
     while (current != null){
@@ -126,11 +129,14 @@ public class Toolbox {
     SingleNode current = head;
     int count = 0;
     while (current.next != null){
-      count++;
       if (count == n) {
         return current;
       }
+      count++;
       current = current.next;
+    }
+    if(count == n){
+      return current;
     }
     return null;
   }
