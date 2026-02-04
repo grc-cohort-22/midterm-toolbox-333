@@ -97,7 +97,17 @@ public class Toolbox {
     if (node == null) {
       throw new IllegalArgumentException("Node cannot be null.");
     }
-    
+    DoubleNode prev = node.prev;
+    DoubleNode next = node.next;
+
+    if(prev == null && next != null){
+      next.prev = null;
+    }else if(prev != null && next == null){
+      prev.next = null;
+    } else if (next != null && prev != null){
+      prev.next = next;
+      next.prev = prev;
+    }
   }
 
   /**
@@ -112,7 +122,16 @@ public class Toolbox {
     if (head == null || n < 0) {
       throw new IllegalArgumentException("Head cannot be null and n cannot be negative.");
     }
-    return null; 
+    SingleNode current = head;
+    int count = 0;
+    while (current.next != null){
+      count++;
+      if (count == n) {
+        return current;
+      }
+      current = current.next;
+    }
+    return null;
   }
 
   /**
@@ -126,6 +145,10 @@ public class Toolbox {
     if (node == null || newNode == null) {
       throw new IllegalArgumentException("Node and newNode cannot be null.");
     }
+
+    SingleNode nextNode = node.next;
+    node.next = newNode;
+    newNode.next = nextNode;
 
   }
 
@@ -148,6 +171,23 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
+
+    SingleNode current = head;
+
+    if(current.next == null){
+      current = null;
+      return;
+    }
+
+    while(current.next.next != null){
+      if(current.next.data > current.next.next.data){
+        current.next = current.next.next;
+        current = current.next;
+      }else{
+        current = current.next;
+      }
+    }
+
     
   }
 
