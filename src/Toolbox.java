@@ -32,7 +32,12 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    return null; 
+   SingleNode current = head;
+    while (current.next != null){
+      current = current.next;
+    }
+
+    return current;
   }
 
   /**
