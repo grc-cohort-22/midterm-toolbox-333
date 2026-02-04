@@ -166,7 +166,7 @@ public class Toolbox {
    *
    * @param head the head of the list
    * @throws IllegalArgumentException if the head is null
-    */
+  */
   public static void removeGiants(SingleNode head) {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
@@ -209,6 +209,12 @@ public class Toolbox {
     public static void tripleValues(Queue<Integer> queue) {
       if (queue == null) {
         throw new IllegalArgumentException("Queue cannot be null");
+      }
+
+      for(int i = 0; i < queue.size(); i++){
+        int currentQueue = queue.poll();
+        currentQueue *= 3;
+        queue.add(currentQueue);
       }
       
     }
