@@ -117,7 +117,7 @@ public class Toolbox {
    * @param n the index of the element to find (0-based)
    * @return the nth node, or null if the index is out of bounds
    * @throws IllegalArgumentException if the head is null or n is negative
-    */
+   */
   public static SingleNode findNthElement(SingleNode head, int n) {
     if (head == null || n < 0) {
       throw new IllegalArgumentException("Head cannot be null and n cannot be negative.");
