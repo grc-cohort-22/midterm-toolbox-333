@@ -319,6 +319,24 @@ public class Toolbox {
     if (scores == null || scores.isEmpty()) {
       throw new IllegalArgumentException("Scares cannot be null or empty");
     }
-    return null;
+
+    int highestScore = 0;
+    String topPlayer = "";
+
+    for (String key : scores.keySet()) {
+      if (scores.get(key) > highestScore) {
+        highestScore += scores.get(key);
+        topPlayer = key;
+      } else if (scores.get(key) == highestScore) {
+        char[] top = topPlayer.toCharArray();
+        char[] currentPlayer = key.toCharArray();
+        if (top[0] > currentPlayer[0]) {
+          return topPlayer;
+        } else if(top[0] < currentPlayer[0]) {
+          topPlayer = key;
+        }
+      }
+    }
+    return topPlayer;
   }
 }
