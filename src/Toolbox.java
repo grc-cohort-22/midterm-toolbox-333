@@ -1,5 +1,7 @@
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Queue;
+import java.util.Stack;
 
 public class Toolbox {
 
@@ -14,7 +16,21 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    return -1; 
+
+    // Create a node to traverse the linked list
+    SingleNode curr = head;
+    int length = 0;
+
+    while (curr != null) {
+      // Increment length
+      length++;
+
+      // Move pointer to next node
+      curr = curr.next;
+    }
+
+    // Return the accumulated length of the linked list
+    return length; 
   }
 
   /**
@@ -28,7 +44,18 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    return null; 
+    
+    // Create a pointer to traverse the linked list
+    SingleNode curr = head;
+
+    // Traverse the linked list stopping before hitting null
+    while (curr.next != null) {
+      // Move current pointer
+      curr = curr.next;
+    }
+
+    // Current will stop before hitting null, therefore it's the tail
+    return curr; 
   }
 
   /**
@@ -42,7 +69,18 @@ public class Toolbox {
     if (tail == null) {
       throw new IllegalArgumentException("Tail cannot be null.");
     }
-    return null; 
+
+    // Create a pointer to track the current node
+    DoubleNode curr = tail;
+
+    // Traverse the doubly linked list back to the head
+    while (curr.prev != null) {
+      // Move current back
+      curr = curr.prev;
+    }
+
+    // Current will stop at the head, therefore we return it
+    return curr; 
   }
 
   /**
@@ -56,7 +94,24 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    return null; 
+
+    // Create a pointer to traverse the linked list
+    SingleNode curr = head;
+    
+    // Create a map to track occurrences
+    Map<Integer, Integer> ocurMap = new HashMap<>();
+
+    // Traverse the linked list adding values tot he occurrances map
+    while (curr != null) {
+      // Add to count if already existing, otherwise default to 0
+      ocurMap.put(curr.data, ocurMap.getOrDefault(curr.data, 0) + 1);
+
+      // Traverse current pointer to next
+      curr = curr.next;
+    }
+
+    // Return the populated occurrances map
+    return ocurMap; 
   }
 
   /**
@@ -69,7 +124,19 @@ public class Toolbox {
     if (node == null) {
       throw new IllegalArgumentException("Node cannot be null.");
     }
-    
+    // Link previous node to next node
+    if (node.prev != null) {
+        node.prev.next = node.next;
+    }
+
+    // Link next node to previous node
+    if (node.next != null) {
+        node.next.prev = node.prev;
+    }
+
+    // fully detach node
+    node.prev = null;
+    node.next = null;
   }
 
   /**
@@ -84,7 +151,27 @@ public class Toolbox {
     if (head == null || n < 0) {
       throw new IllegalArgumentException("Head cannot be null and n cannot be negative.");
     }
-    return null; 
+    // Variable to decrement iterations
+    int count = n;
+
+    // Pointer to traverse the linked list
+    SingleNode curr = head;
+
+    // Traverse while our count != 0 and our current pointer is not null
+    while (curr != null && count != 0) {
+      // Move current pointer
+      curr = curr.next;
+
+      // Decrement counter
+      count--;
+    }
+
+    // Return null or the found element based on if we found it
+    if (count != 0) {
+      return null;
+    } else {
+      return curr;
+    }
   }
 
   /**
@@ -98,7 +185,13 @@ public class Toolbox {
     if (node == null || newNode == null) {
       throw new IllegalArgumentException("Node and newNode cannot be null.");
     }
-
+    if (node.next == null) {
+      node.next = newNode;
+    } else {
+      SingleNode temp = node.next;
+      node.next = newNode;
+      newNode.next = temp;
+    }
   }
 
   /**
@@ -120,7 +213,15 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    
+    SingleNode curr = head;
+    if (head.next != null) {
+      while (curr.next.next != null) {
+        if (curr.next.data > curr.next.next.data) {
+          curr.next = curr.next.next;
+        }
+        curr = curr.next;
+      }
+    }
   }
 
 
@@ -142,7 +243,10 @@ public class Toolbox {
       if (queue == null) {
         throw new IllegalArgumentException("Queue cannot be null");
       }
-      
+      int size = queue.size();
+      for (int i = 0; i < size; i++) {
+          queue.offer(queue.poll() * 3);
+      }
     }
 
 
@@ -167,7 +271,9 @@ public class Toolbox {
     if (queue == null || k < 0) {
       throw new IllegalArgumentException("Queue cannot be null and k cannot be negative.");
     }
-    
+    for (int i = 0; i < k; i++) {
+        queue.offer(queue.poll());
+    }
   }
 
   /**
@@ -189,7 +295,26 @@ public class Toolbox {
     if (input == null) {
       throw new IllegalArgumentException("Input string cannot be null.");
     }
-    return false;
+    if (input.length() % 2 != 0) {
+      return false;
+    }
+    Stack<Character> parens = new Stack<>();
+    for (Character x : input.toCharArray()) {
+      if (x == '(') {
+        parens.add(x);
+      } else {
+        if (parens.isEmpty()) {
+          return false;
+        } else {
+          parens.pop();
+        }
+      }
+    }
+    if (parens.isEmpty()) {
+      return true;
+    } else {
+      return false;
+    }
   }
 
   /**
@@ -217,6 +342,20 @@ public class Toolbox {
     if (scores == null || scores.isEmpty()) {
       throw new IllegalArgumentException("Scares cannot be null or empty");
     }
-    return null;
+    String hName = "";
+    int hScore = Integer.MIN_VALUE;
+    for (Map.Entry<String, Integer> entry: scores.entrySet()) {
+      if (entry.getValue() >= hScore) {
+        if (entry.getValue() > hScore) {
+          hName = entry.getKey();
+          hScore = entry.getValue();
+        } else {
+          if (entry.getKey().compareTo(hName) < 0) {
+            hName = entry.getKey();
+          }
+        }
+      }
+    }
+    return hName;
   }
 }
