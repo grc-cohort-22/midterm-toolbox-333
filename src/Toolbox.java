@@ -1,5 +1,7 @@
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Queue;
+import java.util.Stack;
 
 public class Toolbox {
 
@@ -14,7 +16,15 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    return -1; 
+    
+    int count = 0;
+    SingleNode current = head;
+
+    while (current!= null) {
+      count++;
+      current = current.next; 
+    }
+    return count; 
   }
 
   /**
@@ -28,7 +38,14 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    return null; 
+
+    SingleNode current = head;
+    // if there is a next node, move to it
+    while (current.next != null) {
+        current = current.next;
+    }
+
+    return current; 
   }
 
   /**
@@ -42,7 +59,15 @@ public class Toolbox {
     if (tail == null) {
       throw new IllegalArgumentException("Tail cannot be null.");
     }
-    return null; 
+    DoubleNode current = tail;
+
+    // if there is a node behind, move backwords
+    while (current.prev!= null) {
+      current = current.prev;
+    }
+
+
+    return current; 
   }
 
   /**
@@ -56,7 +81,19 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    return null; 
+  Map<Integer, Integer> occurrences = new HashMap<>();
+    SingleNode current = head;
+
+    while(current != null) {
+      int value = current.data;
+      // if theres the value, increase count by 1
+      // if not start its count at 1
+      occurrences.put(
+        value, occurrences.getOrDefault(value, 0) + 1
+      );
+      current  = current.next;
+    }
+    return occurrences; 
   }
 
   /**
@@ -69,8 +106,15 @@ public class Toolbox {
     if (node == null) {
       throw new IllegalArgumentException("Node cannot be null.");
     }
-    
+   
+  if (node.prev != null) {
+    node.prev.next = node.next; //previous person points to next
   }
+
+  if (node.next != null) {
+    node.next.prev = node.prev; //next person points to previous
+  }
+}
 
   /**
    * Finds the nth element in a singly linked list.
@@ -84,6 +128,16 @@ public class Toolbox {
     if (head == null || n < 0) {
       throw new IllegalArgumentException("Head cannot be null and n cannot be negative.");
     }
+    SingleNode current = head;
+    int index = 0;
+      while (current != null) {
+        if(index == n) {
+          return current; //the element is found
+        }
+        current = current.next;
+        index++;
+
+      }
     return null; 
   }
 
@@ -98,6 +152,8 @@ public class Toolbox {
     if (node == null || newNode == null) {
       throw new IllegalArgumentException("Node and newNode cannot be null.");
     }
+    newNode.next = node.next; //new node looks at the next
+    node.next = newNode; //old node looks at the new node
 
   }
 
@@ -120,7 +176,16 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    
+
+    SingleNode current = head;
+      while (current.next != null && current.next.next != null) {
+        // if the next node is bigger than the node after them
+  if (current.next.data > current.next.next.data) {
+      current.next = current.next.next; // skip them
+    } else {
+           current = current.next; // otherwise keep going
+    }
+  }
   }
 
 
@@ -142,8 +207,17 @@ public class Toolbox {
       if (queue == null) {
         throw new IllegalArgumentException("Queue cannot be null");
       }
-      
+       int size = queue.size();
+       int count = 0; //  counter
+
+    while (count < size) {
+        int value = queue.remove(); // remove the first element
+        value *= 3; // triple the value
+        queue.add(value); // add it back to the queue
+        
+        count++; 
     }
+  }
 
 
   /**
@@ -168,6 +242,13 @@ public class Toolbox {
       throw new IllegalArgumentException("Queue cannot be null and k cannot be negative.");
     }
     
+    int rotations = k % queue.size();
+    int count = 0;
+
+    while (count < rotations) {
+        queue.add(queue.remove()); //      // removed the front, add it to the back
+        count++;
+    }
   }
 
   /**
@@ -189,9 +270,27 @@ public class Toolbox {
     if (input == null) {
       throw new IllegalArgumentException("Input string cannot be null.");
     }
-    return false;
-  }
+    Stack<Character> stack = new Stack<>();
+    int i = 0; // Start at the first character
 
+    while (i < input.length()) {
+        char c = input.charAt(i);
+
+        if (c == '(') {
+          // Opening parenthesis is pushed
+            stack.push(c);
+        } else if (c == ')') {
+              // Closing parenthesis must match an opening one
+            if (stack.isEmpty()) {
+                return false;
+            }
+            stack.pop();
+        }
+        i++; // Move to the next character index
+    }
+
+  return stack.isEmpty();
+}
   /**
    * Returns the name of the person who has the highest score associated with them in a map.
    * 
@@ -217,6 +316,23 @@ public class Toolbox {
     if (scores == null || scores.isEmpty()) {
       throw new IllegalArgumentException("Scares cannot be null or empty");
     }
-    return null;
+ String bestName = null;
+  int bestScore = Integer.MIN_VALUE;
+
+  // go through the entries
+  for (Map.Entry<String, Integer> entry : scores.entrySet()) {
+    String name = entry.getKey();
+    int score = entry.getValue();
+
+    // Update if score is higher
+    // or if it's tied but lexicographically
+    if (score > bestScore ||
+        (score == bestScore && name.compareTo(bestName) < 0)) {
+      bestScore = score;
+      bestName = name;
+    }
   }
+
+  return bestName;
+}
 }
