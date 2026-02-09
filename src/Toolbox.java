@@ -1,6 +1,7 @@
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Queue;
+import java.util.Stack;
 
 public class Toolbox {
 
@@ -294,7 +295,26 @@ public class Toolbox {
     if (input == null) {
       throw new IllegalArgumentException("Input string cannot be null.");
     }
-    return false;
+    if (input.length() % 2 != 0) {
+      return false;
+    }
+    Stack<Character> parens = new Stack<>();
+    for (Character x : input.toCharArray()) {
+      if (x == '(') {
+        parens.add(x);
+      } else {
+        if (parens.isEmpty()) {
+          return false;
+        } else {
+          parens.pop();
+        }
+      }
+    }
+    if (parens.isEmpty()) {
+      return true;
+    } else {
+      return false;
+    }
   }
 
   /**
