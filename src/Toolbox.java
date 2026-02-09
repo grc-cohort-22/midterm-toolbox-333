@@ -342,6 +342,20 @@ public class Toolbox {
     if (scores == null || scores.isEmpty()) {
       throw new IllegalArgumentException("Scares cannot be null or empty");
     }
-    return null;
+    String hName = "";
+    int hScore = Integer.MIN_VALUE;
+    for (Map.Entry<String, Integer> entry: scores.entrySet()) {
+      if (entry.getValue() >= hScore) {
+        if (entry.getValue() > hScore) {
+          hName = entry.getKey();
+          hScore = entry.getValue();
+        } else {
+          if (entry.getKey().compareTo(hName) < 0) {
+            hName = entry.getKey();
+          }
+        }
+      }
+    }
+    return hName;
   }
 }
