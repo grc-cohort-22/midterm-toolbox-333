@@ -1,5 +1,9 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Queue;
+import java.util.Stack;
 
 public class Toolbox {
 
@@ -14,7 +18,19 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    return -1; 
+    /*
+     set our head to current,
+     loop through our current going through each on
+      increment a counter per node we find
+      return increment
+    */
+    int counter = 0;
+    SingleNode current = head;
+    while(current != null){
+      counter++;
+      current = current.next;
+    }
+    return counter; 
   }
 
   /**
@@ -28,7 +44,17 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    return null; 
+    /*
+     loop through()
+        set current to current .next
+      
+        return current
+    */
+   SingleNode current = head;
+   while (current.next != null) {
+    current = current.next;
+   }
+    return current; 
   }
 
   /**
@@ -42,7 +68,23 @@ public class Toolbox {
     if (tail == null) {
       throw new IllegalArgumentException("Tail cannot be null.");
     }
-    return null; 
+    /*
+    set current = tail;
+
+    loop through backwards( current.prev )
+        current =  current.prev
+    
+    return current
+
+    o(1) space 
+    o(n) time where n = length of our entire doubleNode 
+    */
+   DoubleNode head = tail;
+   while (head.prev != null) {
+      head = head.prev;
+   }
+
+    return head; 
   }
 
   /**
@@ -56,7 +98,30 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    return null; 
+    Map<Integer, Integer> occurMap = new HashMap<>();
+    SingleNode current = head;
+    while(current != null){
+      if (!occurMap.containsKey(current.data)) {
+        occurMap.put(current.data, 1);
+      } else {
+        occurMap.put(current.data, occurMap.get(current.data) + 1);
+      }
+      current = current.next;
+    }
+    /*
+    frequency
+    create out map
+    curent = head;
+    loop through our head
+      if( map.get( head.value) doesnt exist){
+       map.put(head.value, 1)
+      } else {
+        map.put(value, map.get(head.value) + 1)
+      }
+
+      return map
+    */
+    return occurMap; 
   }
 
   /**
@@ -69,9 +134,31 @@ public class Toolbox {
     if (node == null) {
       throw new IllegalArgumentException("Node cannot be null.");
     }
-    
-  }
+    /*
+    Store location toRemove = node
+    Store its previous = node.prev
+    Store its next = node.next
 
+    if(node.next && node.prev are not null)
+    node.next = nex
+    node.prev = node
+    */
+    DoubleNode toRemove = node;
+    DoubleNode toRemovePrev = node.prev;
+    DoubleNode toRemoveNext = node.next;
+
+    if (toRemove.next != null && toRemove.prev != null) {
+      toRemovePrev.next = toRemoveNext;
+      toRemoveNext.prev = toRemovePrev;
+    }
+    else if (toRemove.prev == null && toRemove.next != null) {
+      toRemove.next.prev = null;
+    }
+    else if (toRemove.next == null && toRemove.prev != null) {
+      toRemove.prev.next = null;
+    } 
+   
+  }
   /**
    * Finds the nth element in a singly linked list.
    *
@@ -84,7 +171,18 @@ public class Toolbox {
     if (head == null || n < 0) {
       throw new IllegalArgumentException("Head cannot be null and n cannot be negative.");
     }
-    return null; 
+    List<SingleNode> list = new ArrayList<>();
+    SingleNode current = head;
+
+    while(current != null){
+      list.add(current);
+      current = current.next;
+    }
+    if(n < list.size()){
+      return list.get(n);
+    } 
+    return null;
+    
   }
 
   /**
@@ -98,7 +196,14 @@ public class Toolbox {
     if (node == null || newNode == null) {
       throw new IllegalArgumentException("Node and newNode cannot be null.");
     }
-
+    if (node.next == null) {
+      node.next = newNode;
+    } else {
+      SingleNode toSave = node.next;
+      node.next = newNode;
+      newNode.next = toSave;
+    }
+    
   }
 
   /**
@@ -120,7 +225,15 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    
+    SingleNode current = head;
+    while(current.next != null){
+      if (current.data > current.next.data) {
+        head.next = current.next;
+        head = current.next;
+      }
+      current = current.next;
+    }
+    //head(5) - head(6)
   }
 
 
@@ -142,7 +255,10 @@ public class Toolbox {
       if (queue == null) {
         throw new IllegalArgumentException("Queue cannot be null");
       }
-      
+      for (int i = 0; i < queue.size(); i++) {
+        int num = queue.remove();
+        queue.add(num * 3);
+      }
     }
 
 
@@ -167,7 +283,12 @@ public class Toolbox {
     if (queue == null || k < 0) {
       throw new IllegalArgumentException("Queue cannot be null and k cannot be negative.");
     }
-    
+    int size = queue.size();
+    size = k % size;
+    for (int i = 0; i < size; i++) {
+      int num = queue.remove();
+      queue.add(num);
+    }
   }
 
   /**
@@ -189,7 +310,19 @@ public class Toolbox {
     if (input == null) {
       throw new IllegalArgumentException("Input string cannot be null.");
     }
-    return false;
+    Stack<Character> stack = new Stack<>();
+    for(int i = 0; i < input.length(); i++){
+      char currentChar = input.charAt(i);
+
+      if(input.charAt(i) == '('){
+        stack.add(currentChar);
+      } else if(currentChar == ')') {
+        if (stack.isEmpty()) return false; 
+        stack.pop();
+      }
+    }
+
+    return stack.isEmpty();
   }
 
   /**
@@ -217,6 +350,18 @@ public class Toolbox {
     if (scores == null || scores.isEmpty()) {
       throw new IllegalArgumentException("Scares cannot be null or empty");
     }
-    return null;
+    int highscore = 0;
+    String winner = "";
+    for(Map.Entry<String, Integer> val: scores.entrySet()){
+      if (val.getValue() > highscore) {
+        highscore = val.getValue();
+        winner = val.getKey();
+      }
+      if(highscore == val.getValue() && val.getKey().compareTo(winner) < 0 ){
+        winner = val.getKey();
+      }
+      
+    }
+    return winner;
   }
 }
