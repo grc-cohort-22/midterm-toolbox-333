@@ -1,5 +1,8 @@
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Queue;
+import java.util.Stack;
+import java.util.TreeMap;
 
 public class Toolbox {
 
@@ -14,7 +17,14 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    return -1; 
+    int result = 0;
+    SingleNode current = head;
+    while(current.next != null){
+      result++;
+      current = current.next;
+    }
+    result++;
+    return result; 
   }
 
   /**
@@ -28,7 +38,11 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    return null; 
+    SingleNode current = head;
+    while(current.next != null){
+      current = current.next;
+    }
+    return current; 
   }
 
   /**
@@ -42,7 +56,11 @@ public class Toolbox {
     if (tail == null) {
       throw new IllegalArgumentException("Tail cannot be null.");
     }
-    return null; 
+    DoubleNode current = tail;
+    while(current.prev != null){
+      current = current.prev;
+    }
+    return current; 
   }
 
   /**
@@ -56,7 +74,15 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    return null; 
+    Map<Integer, Integer> returnMap = new HashMap<>();
+    SingleNode current = head;
+    while(current.next != null){
+      returnMap.put(current.data, returnMap.getOrDefault(current.data, 0) +1 );
+      current = current.next;
+    }
+    returnMap.put(current.data, returnMap.getOrDefault(current.data, 0) +1 );
+
+    return returnMap; 
   }
 
   /**
@@ -68,6 +94,14 @@ public class Toolbox {
   public static void removeNode(DoubleNode node) {
     if (node == null) {
       throw new IllegalArgumentException("Node cannot be null.");
+    }
+    if(node.next != null && node.prev != null){
+      node.next.prev = node.prev;
+      node.prev.next = node.next;
+    }else if(node.next != null && node.prev == null){
+      node.next.prev = null;
+    }else if(node.prev != null && node.next == null){
+      node.prev.next = null;
     }
     
   }
@@ -84,7 +118,18 @@ public class Toolbox {
     if (head == null || n < 0) {
       throw new IllegalArgumentException("Head cannot be null and n cannot be negative.");
     }
-    return null; 
+    SingleNode current = head;
+
+    while(n != 0){
+      if(current.next != null){
+        current = current.next;
+        n--;
+      }else{
+        return null;
+      }
+    }
+    
+    return current; 
   }
 
   /**
@@ -98,7 +143,8 @@ public class Toolbox {
     if (node == null || newNode == null) {
       throw new IllegalArgumentException("Node and newNode cannot be null.");
     }
-
+    newNode.next = node.next;
+    node.next = newNode;
   }
 
   /**
@@ -120,7 +166,15 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    
+    SingleNode current = head;
+
+    while(current.next != null && current.next.next != null){
+      if(current.next.data > current.next.next.data){
+        current.next = current.next.next;
+      }else{
+        current = current.next;
+      }
+    }
   }
 
 
@@ -142,7 +196,10 @@ public class Toolbox {
       if (queue == null) {
         throw new IllegalArgumentException("Queue cannot be null");
       }
-      
+      for(int i = 0; i < queue.size(); i++){
+        queue.add(queue.peek()*3);
+        queue.poll();
+      }
     }
 
 
@@ -167,7 +224,10 @@ public class Toolbox {
     if (queue == null || k < 0) {
       throw new IllegalArgumentException("Queue cannot be null and k cannot be negative.");
     }
-    
+    for(int i = 0; i < k; i++){
+      queue.add(queue.peek());
+      queue.poll();
+    }
   }
 
   /**
@@ -189,7 +249,26 @@ public class Toolbox {
     if (input == null) {
       throw new IllegalArgumentException("Input string cannot be null.");
     }
-    return false;
+    Stack<Integer> memStack = new Stack<>();
+    char[] charArray = input.toCharArray();
+
+    for(int i = 0; i < charArray.length; i++){
+      switch(charArray[i]){
+        case '(':
+          memStack.push(i);
+          break;
+        case ')':
+          if(memStack.isEmpty()){
+            return false;
+          }
+          memStack.pop();
+          break;
+      }
+    }
+    if(!memStack.empty()){
+      return false;
+    }
+    return true;
   }
 
   /**
@@ -217,6 +296,18 @@ public class Toolbox {
     if (scores == null || scores.isEmpty()) {
       throw new IllegalArgumentException("Scares cannot be null or empty");
     }
-    return null;
+    int score = 0;
+    String student = "";
+    for(String key: scores.keySet()){
+      if(scores.get(key) > score){
+        student = key;
+      }else if(scores.get(key) == score){
+        if(student.charAt(0) > key.charAt(0)){
+          student = key;
+        }
+      }
+      
+    }
+    return student;
   }
 }
