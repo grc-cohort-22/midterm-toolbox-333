@@ -1,5 +1,12 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.PriorityQueue;
 import java.util.Queue;
+import java.util.Stack;
+
+import org.junit.jupiter.params.aggregator.ArgumentAccessException;
 
 public class Toolbox {
 
@@ -14,7 +21,14 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    return -1; 
+    int num = 0;
+
+    while(head != null){
+      num++;
+      head = head.next;
+    }
+
+    return num; 
   }
 
   /**
@@ -28,7 +42,14 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    return null; 
+
+    SingleNode tailNode = head;
+
+    while(tailNode.next != null){
+      tailNode = tailNode.next;
+    }
+
+    return tailNode; 
   }
 
   /**
@@ -42,7 +63,15 @@ public class Toolbox {
     if (tail == null) {
       throw new IllegalArgumentException("Tail cannot be null.");
     }
-    return null; 
+    DoubleNode head = tail;
+
+    while(head.prev != null){
+      DoubleNode current = head;
+      head = head.prev;
+      head.next = current;
+    }
+
+    return head; 
   }
 
   /**
@@ -56,7 +85,13 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    return null; 
+
+    HashMap<Integer, Integer> location = new HashMap<>();
+    while(head != null){
+      location.put(head.data, location.getOrDefault(head.data, 0) + 1);
+      head = head.next;
+    }
+    return location; 
   }
 
   /**
@@ -69,7 +104,15 @@ public class Toolbox {
     if (node == null) {
       throw new IllegalArgumentException("Node cannot be null.");
     }
-    
+
+    if (node.prev != null) {
+        node.prev.next = node.next;
+    }
+
+    if (node.next != null) {
+        node.next.prev = node.prev;
+    }
+
   }
 
   /**
@@ -84,6 +127,17 @@ public class Toolbox {
     if (head == null || n < 0) {
       throw new IllegalArgumentException("Head cannot be null and n cannot be negative.");
     }
+
+    SingleNode current = head;
+
+    while(n >= 0 && current != null){
+      if(n == 0){
+        return current;
+      }
+      current = current.next;
+      n--;
+    }
+
     return null; 
   }
 
@@ -98,6 +152,18 @@ public class Toolbox {
     if (node == null || newNode == null) {
       throw new IllegalArgumentException("Node and newNode cannot be null.");
     }
+
+    if(node.next != null){
+      newNode.next = node.next;
+      node.next = newNode;
+    }
+
+    if(node.next == null){
+      node.next = newNode;
+      newNode.next = null;
+    }
+
+    System.out.println(node);
 
   }
 
@@ -120,7 +186,16 @@ public class Toolbox {
     if (head == null) {
       throw new IllegalArgumentException("Head cannot be null.");
     }
-    
+
+    SingleNode current = head;
+
+    while(current.next != null){
+      if(current.next.next != null && current.next.data > current.next.next.data){
+        current.next = current.next.next;
+      } else {
+        current = current.next;
+      }
+    }
   }
 
 
@@ -142,7 +217,11 @@ public class Toolbox {
       if (queue == null) {
         throw new IllegalArgumentException("Queue cannot be null");
       }
-      
+
+      for(int i = 0; i < queue.size(); i++){
+        int value = queue.poll();
+        queue.offer(value * 3);
+      }
     }
 
 
@@ -167,6 +246,15 @@ public class Toolbox {
     if (queue == null || k < 0) {
       throw new IllegalArgumentException("Queue cannot be null and k cannot be negative.");
     }
+    Queue<Integer> ending = new PriorityQueue<>();
+    int current = 0;
+
+    for(int i = 0; i < k; i++){
+      current = queue.poll();
+      queue.offer(current);
+    }
+
+
     
   }
 
@@ -189,7 +277,19 @@ public class Toolbox {
     if (input == null) {
       throw new IllegalArgumentException("Input string cannot be null.");
     }
-    return false;
+    Stack<Character> parentheses = new Stack<>();
+
+    for(int i = 0; i < input.length(); i++){
+      if(input.charAt(i) == '('){
+        parentheses.add(input.charAt(i));
+      } else if(input.charAt(i) == ')' && parentheses.isEmpty()){
+        return false;
+      } else{
+        parentheses.pop();
+      }
+    }
+
+    return parentheses.isEmpty();
   }
 
   /**
@@ -217,6 +317,153 @@ public class Toolbox {
     if (scores == null || scores.isEmpty()) {
       throw new IllegalArgumentException("Scares cannot be null or empty");
     }
-    return null;
+
+    String highest = "";
+    int score = 0;
+
+    for(String k : scores.keySet()){
+      if(score < scores.get(k)){
+        score = scores.get(k);
+        highest = k;
+      }
+    }
+
+    return highest;
+  }
+
+  /*      I WANTED MORE PROBLEMS SO THE NEXT PORTION WAS QUESTION I LOOKED FOR WITH CHATGPT              */
+
+  /*
+  Rules:
+
+    If list length is odd → return the middle
+
+    If even → return the second middle
+
+  */
+  public static SingleNode findMiddle(SingleNode head){
+    if(head == null){
+      throw new IllegalArgumentException("head cannot be empty");
+    }
+
+    SingleNode current = head;
+    int length = 0;
+    
+    while(current != null){
+      length++;
+      current = current.next;
+    }
+
+    current = head;
+
+    for(int i = 0; i < length / 2; i++){
+      current = current.next;
+    }
+
+    return current;
+  }
+
+  // List is sorted. Remove duplicates in place.
+
+  public static void removeDuplicatesSorted(SingleNode head){
+    if(head == null){
+      throw new IllegalArgumentException("head cannot be empty");
+    }
+
+    SingleNode current = head;
+
+    while(current.next != null){
+      if(current.data == current.next.data){
+        current.next = current.next.next;
+      } else {
+        current = current.next;
+      }
+    }
+
+    head = current;
+  }
+
+  /*
+  You may use one stack
+
+  Must reverse in-place
+   */
+  public static void reverseQueue(Queue<Integer> queue){
+    if(queue == null){
+      throw new IllegalArgumentException();
+    }
+    Stack<Integer> newStack = new Stack<>();
+
+    while(!queue.isEmpty()){
+      newStack.add(queue.remove());
+    }
+    while(!newStack.isEmpty()){
+      queue.add(newStack.pop());
+    }
+  }
+
+  public static boolean isPalindrome(SingleNode head){
+    if(head == null){
+      throw new IllegalArgumentException("Cant be null");
+    }
+
+    ArrayList<Integer> newStack = new ArrayList<>();
+
+    while(head != null){
+      newStack.add(head.data);
+      head = head.next;
+    }
+
+    int left = 0;
+    int right = newStack.size() - 1;
+
+    while(left < right){
+      if(newStack.indexOf(left) != newStack.indexOf(right)){
+        return false;
+      }
+      left++;
+      right--;
+    }
+
+    return true;
+  }
+
+  public static int mostFrequentValue(SingleNode head){
+
+    if(head == null){
+      throw new IllegalArgumentException("can't be null");
+    }
+
+    if(head.next == null){
+      return head.data;
+    }
+
+    HashMap<Integer, Integer> newStack = new HashMap<>();
+    SingleNode current = head;
+
+    while(current != null){
+      int value = current.data;
+      newStack.put(value, newStack.getOrDefault(value, 0) + 1);
+      current = current.next;
+    }
+
+     int great = 0;
+
+    for(int i : newStack.keySet()){
+      if(i > great){
+        great = newStack.get(i);
+      }
+    }
+
+    return great;
+  }
+
+  public static boolean isQueueSorted(Queue<Integer> queue){
+    return false;
   }
 }
+
+
+
+
+
